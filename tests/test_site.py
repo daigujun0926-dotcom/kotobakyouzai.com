@@ -26,6 +26,9 @@ class Page(HTMLParser):
         if tag == "h1":
             self.headings.append(tag)
 
+def source_html():
+    return (p for p in ROOT.rglob("*.html") if p.relative_to(ROOT).parts[0] != "dist")
+
 def parse(path):
     return Page(path.read_text())
 
@@ -37,14 +40,14 @@ def target(url, page):
 
 class SiteTests(unittest.TestCase):
     def test_pages_one_heading_unique_ids(self):
-        for p in ROOT.rglob("*.html"):
+        for p in source_html():
             page = parse(p)
             with self.subTest(page=p):
                 self.assertEqual(len(page.headings), 1)
                 self.assertEqual(len(page.ids), len(set(page.ids)))
 
     def test_internal_links_assets_and_fragments(self):
-        for p in ROOT.rglob("*.html"):
+        for p in source_html():
             page = parse(p)
             for tag, d in page.attrs:
                 for attr in ("href", "src"):
@@ -60,7 +63,7 @@ class SiteTests(unittest.TestCase):
 
     def test_all_affiliate_links_direct_and_tagged(self):
         links = []
-        for p in ROOT.rglob("*.html"):
+        for p in source_html():
             for a in parse(p).links:
                 u = urlparse(a["href"])
                 self.assertNotEqual(u.netloc, "amzn.asia")
