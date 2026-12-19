@@ -1,0 +1,9 @@
+# Deploy only the public site; keep tests and operating notes out of the publish directory.
+[build]
+  command = "bash scripts/build-netlify.sh"
+  publish = "dist"
+
+[[headers]]
+  for = "/tools/revenue/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
