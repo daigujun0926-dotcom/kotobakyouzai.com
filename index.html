@@ -188,6 +188,26 @@ article.post details{margin-bottom:10px}
 .toc ol{margin:8px 0 0}
 .back-link{display:inline-block;margin-top:28px;font-weight:700;text-decoration:none}
 .post-sep{border:none;border-top:2px dashed var(--line);margin:36px auto;max-width:780px}
+/* Catalog controls: static cards and links remain usable without JavaScript. */
+.catalog-controls[hidden],.filters[hidden],.catalog-more[hidden],.product[hidden],#compare-body tr[hidden]{display:none!important}
+.catalog-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.catalog-search{flex:1 1 240px;max-width:560px;min-width:0}
+.catalog-search label{display:block;font-size:.9rem;font-weight:700;margin-bottom:5px}
+.catalog-search input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);background:var(--surface);font:inherit}
+.catalog-search input:focus,.catalog-more:focus-visible,.compare-buy:focus-visible,.source-link:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.catalog-reset{min-height:44px}
+.catalog-more{display:block;margin:20px auto 0;min-height:48px}
+.source-link,.compare-detail{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.source-link{font-size:.9rem;align-self:flex-start}
+.compare-maker{display:block;font-size:.78rem;color:var(--muted);margin-top:4px}
+.compare-buy{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;min-height:42px;background:var(--orange);color:#fff;font-size:.85rem;font-weight:700;text-decoration:none;border-radius:999px;white-space:nowrap}
+.compare-buy:hover{filter:brightness(1.06)}
+#compare-body td:first-child{overflow-wrap:anywhere}
+.product{scroll-margin-top:110px;min-width:0}
+.product h3{overflow-wrap:anywhere}
+#compare-empty{margin:16px 0}
+@media(max-width:700px){.compare-buy{white-space:normal}.catalog-controls{align-items:stretch}.catalog-search{max-width:none}.catalog-reset{align-self:flex-start}}
+
 </style>
 </head>
 <body>
@@ -259,16 +279,322 @@ article.post details{margin-bottom:10px}
     <div class="sec-head">
       <span class="kicker">教材ファインダー</span>
       <h2 id="finder-h">目的・使う人から教材をさがす</h2>
-      <p>気になる目的を選ぶと、合う教材だけに絞り込めます。価格は定価の目安です。最新の価格・在庫はAmazonの商品ページでご確認ください。</p>
+      <p>30点の教材から、目的・使う人・商品名で絞り込めます。価格や在庫はAmazonの商品ページでご確認ください。</p>
     </div>
-    <div class="filters" id="cat-filters" role="group" aria-label="目的で絞り込む">
+    <div class="catalog-controls" id="catalog-controls" hidden>
+      <div class="catalog-search"><label for="catalog-query">教材名・メーカー・キーワード</label><input type="search" id="catalog-query" placeholder="例：絵カード、タイマー、くもん" autocomplete="off"></div>
+      <button type="button" class="chip catalog-reset" id="catalog-reset">絞り込みを解除</button>
+    </div>
+    <div class="filters" id="cat-filters" role="group" aria-label="目的で絞り込む" hidden>
       <span class="flabel">目的</span>
     </div>
-    <div class="filters" id="aud-filters" role="group" aria-label="使う人で絞り込む">
+    <div class="filters" id="aud-filters" role="group" aria-label="使う人で絞り込む" hidden>
       <span class="flabel">使う人</span>
     </div>
-    <p class="result-count" id="result-count" aria-live="polite"></p>
-    <div class="grid" id="product-grid"></div>
+    <p class="result-count" id="result-count" aria-live="polite">30件の教材を表示しています</p>
+    <div class="grid" id="product-grid">
+      <article class="product" id="product-ekado100" data-cat="語彙を増やす" data-aud="家庭|支援者" data-name="ことば絵カード100" data-maker="こぐま会" data-asin="486362865X" data-description="約12cm角の大判カラー絵カード100枚。野菜・果物・動物・道具など、身近で知っておきたい事物を集めた定番セットです。保護者向け手引書付き。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/486362865X/ref=cm_sw_r_as_gl_api_gl_i_WGR7DQSE3YMVYQ6Z7XTY?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="486362865X" data-placement="finder-image" style="background:#0e5a63" aria-label="ことば絵カード100をAmazonで見る"><span class="tile-glyph" aria-hidden="true">絵</span><img src="https://images-na.ssl-images-amazon.com/images/P/486362865X.09.LZZZZZZZ.jpg" alt="ことば絵カード100の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>ことば絵カード100</h3><p class="maker">こぐま会</p></div>
+        <div class="tags"><span class="tag">語彙を増やす</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">約12cm角の大判カラー絵カード100枚。野菜・果物・動物・道具など、身近で知っておきたい事物を集めた定番セットです。保護者向け手引書付き。</p>
+        <ul class="points"><li>絵が大きく、指さし・選択の課題に使いやすい</li><li>仲間あつめ、しりとり、記憶など遊びの幅が広い</li><li>名称の理解から用途の説明まで段階を上げられる</li></ul>
+        <p class="caution">注意点：裏面の表記はひらがな中心。漢字の読みを扱う場合は文字カードの併用を。</p>
+        <a class="source-link" href="/articles/toys/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">3,630円<small>定価の目安（税込）</small></span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/486362865X/ref=cm_sw_r_as_gl_api_gl_i_WGR7DQSE3YMVYQ6Z7XTY?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="486362865X" data-placement="finder-button" aria-label="ことば絵カード100をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-dokohen" data-cat="伝える力を育てる" data-aud="家庭|支援者" data-name="伝える力がぐんぐんのびるカード どこがへん？" data-maker="合同出版（鳥居千登勢ほか）" data-asin="4772655239" data-description="3枚のカードから「ちょっとへん」な1枚を見つけて伝える、言語聴覚士が考えたカード教材。全20問・2レベル、60枚入り。対象は4歳から。">
+        <a class="product-img" href="https://amzn.asia/d/dQJlt7t?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4772655239" data-placement="finder-image" style="background:#e8762d" aria-label="伝える力がぐんぐんのびるカード どこがへん？をAmazonで見る"><span class="tile-glyph" aria-hidden="true">伝</span><img src="https://images-na.ssl-images-amazon.com/images/P/4772655239.09.LZZZZZZZ.jpg" alt="伝える力がぐんぐんのびるカード どこがへん？の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>伝える力がぐんぐんのびるカード どこがへん？</h3><p class="maker">合同出版（鳥居千登勢ほか）</p></div>
+        <div class="tags"><span class="tag">伝える力を育てる</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">3枚のカードから「ちょっとへん」な1枚を見つけて伝える、言語聴覚士が考えたカード教材。全20問・2レベル、60枚入り。対象は4歳から。</p>
+        <ul class="points"><li>「伝えたい」という気持ちからことばを引き出す設計</li><li>単語→比較→文章へと表現の段階を上げられる</li><li>特別支援教育・ことばの教室・放課後等デイでも活用可能</li></ul>
+        <p class="caution">注意点：理由をことばで説明する課題のため、単語期のお子さんには大人の手助けを多めに。</p>
+        
+        <div class="product-foot"><span class="price">3,300円<small>定価の目安（税込）</small></span><a class="amazon-btn" href="https://amzn.asia/d/dQJlt7t?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4772655239" data-placement="finder-button" aria-label="伝える力がぐんぐんのびるカード どこがへん？をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asobi53" data-cat="保護者向けの本" data-aud="家庭" data-name="発達障害＆グレーゾーン幼児のことばを引き出す遊び53" data-maker="誠文堂新光社（寺田奈々）" data-asin="4416523777" data-description="言語聴覚士が、おもちゃ・絵本・カードゲームを使った「ことばを引き出す」遊び方を写真付きで紹介。巻末にオリジナル絵カード付き。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4416523777?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4416523777" data-placement="finder-image" style="background:#7fae9b" aria-label="発達障害＆グレーゾーン幼児のことばを引き出す遊び53をAmazonで見る"><span class="tile-glyph" aria-hidden="true">遊</span><img src="https://images-na.ssl-images-amazon.com/images/P/4416523777.09.LZZZZZZZ.jpg" alt="発達障害＆グレーゾーン幼児のことばを引き出す遊び53の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>発達障害＆グレーゾーン幼児のことばを引き出す遊び53</h3><p class="maker">誠文堂新光社（寺田奈々）</p></div>
+        <div class="tags"><span class="tag">保護者向けの本</span><span class="tag aud">家庭向け</span></div>
+        <p class="desc">言語聴覚士が、おもちゃ・絵本・カードゲームを使った「ことばを引き出す」遊び方を写真付きで紹介。巻末にオリジナル絵カード付き。</p>
+        <ul class="points"><li>おもちゃ33点・絵本20点のセレクトと声かけ例が具体的</li><li>ことばの育ちの見通しやQ&amp;Aも収録</li><li>まず何をすればいいか分からない家庭の入口に</li></ul>
+        <p class="caution">注意点：家庭での関わり方の本です。個別の評価・指導の代わりにはなりません。</p>
+        <a class="source-link" href="/articles/toys/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">1,980円<small>定価の目安（税込）</small></span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4416523777?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4416523777" data-placement="finder-button" aria-label="発達障害＆グレーゾーン幼児のことばを引き出す遊び53をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-ehon-method" data-cat="絵本・読み聞かせ" data-aud="家庭|支援者" data-name="ことばを話す力と理解がぐーんと伸びる 魔法の絵本メソッド" data-maker="河出書房新社（矢幡洋）" data-asin="4309295401" data-description="ことばの発達を6つのステージに分け、段階ごとの絵本の選び方と読み聞かせ方を紹介する一冊。非言語段階から会話段階まで対応。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4309295401/ref=cm_sw_r_as_gl_apa_gl_i_7H08YFHWZ7T89FHKRBX1?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4309295401" data-placement="finder-image" style="background:#c65d8f" aria-label="ことばを話す力と理解がぐーんと伸びる 魔法の絵本メソッドをAmazonで見る"><span class="tile-glyph" aria-hidden="true">本</span><img src="https://images-na.ssl-images-amazon.com/images/P/4309295401.09.LZZZZZZZ.jpg" alt="ことばを話す力と理解がぐーんと伸びる 魔法の絵本メソッドの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>ことばを話す力と理解がぐーんと伸びる 魔法の絵本メソッド</h3><p class="maker">河出書房新社（矢幡洋）</p></div>
+        <div class="tags"><span class="tag">絵本・読み聞かせ</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">ことばの発達を6つのステージに分け、段階ごとの絵本の選び方と読み聞かせ方を紹介する一冊。非言語段階から会話段階まで対応。</p>
+        <ul class="points"><li>発達段階に合った絵本選びの基準が分かる</li><li>ステージごとのおすすめ絵本ガイド付き</li><li>読み聞かせの声かけのコツが具体的</li></ul>
+        <p class="caution">注意点：絵本そのものではなく「選び方・読み方」の本です。価格はAmazonでご確認ください。</p>
+        <a class="source-link" href="/articles/ehon/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4309295401/ref=cm_sw_r_as_gl_apa_gl_i_7H08YFHWZ7T89FHKRBX1?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4309295401" data-placement="finder-button" aria-label="ことばを話す力と理解がぐーんと伸びる 魔法の絵本メソッドをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-dokodoko" data-cat="絵本・読み聞かせ" data-aud="家庭" data-name="どこかな どこかな？どうぶつ" data-maker="エンブックス（今福理博）" data-asin="4802134258" data-description="乳幼児の言語発達を研究する発達心理学者が作った指さし遊び絵本。覚えやすい動物105種類が登場し、探して指さす遊びが楽しめます。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4802134258?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4802134258" data-placement="finder-image" style="background:#d9a441" aria-label="どこかな どこかな？どうぶつをAmazonで見る"><span class="tile-glyph" aria-hidden="true">探</span><img src="https://images-na.ssl-images-amazon.com/images/P/4802134258.09.LZZZZZZZ.jpg" alt="どこかな どこかな？どうぶつの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>どこかな どこかな？どうぶつ</h3><p class="maker">エンブックス（今福理博）</p></div>
+        <div class="tags"><span class="tag">絵本・読み聞かせ</span><span class="tag aud">家庭向け</span></div>
+        <p class="desc">乳幼児の言語発達を研究する発達心理学者が作った指さし遊び絵本。覚えやすい動物105種類が登場し、探して指さす遊びが楽しめます。</p>
+        <ul class="points"><li>指さし期の「共同注意」を引き出しやすい構成</li><li>養育者調査をもとに選ばれた動物のラインナップ</li><li>親子で探すやりとり自体がことばの時間になる</li></ul>
+        <p class="caution">注意点：指さしがまだ見られない場合は、絵本の前に専門家への相談も検討を。</p>
+        <a class="source-link" href="/articles/23sai/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4802134258?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4802134258" data-placement="finder-button" aria-label="どこかな どこかな？どうぶつをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-hiragana-card" data-cat="語彙を増やす" data-aud="家庭" data-name="ひらがなことばカード1集" data-maker="くもん出版" data-asin="4774327204" data-description="身近なことば40語を絵と文字で見て覚えるカード。ひらがなへの興味を高めながら、語彙にも触れられます。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4774327204/ref=cm_sw_r_as_gl_api_gl_i_XJD6GJZT1YPEFZBBVE54?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774327204" data-placement="finder-image" style="background:#4a7fb5" aria-label="ひらがなことばカード1集をAmazonで見る"><span class="tile-glyph" aria-hidden="true">あ</span><img src="https://images-na.ssl-images-amazon.com/images/P/4774327204.09.LZZZZZZZ.jpg" alt="ひらがなことばカード1集の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>ひらがなことばカード1集</h3><p class="maker">くもん出版</p></div>
+        <div class="tags"><span class="tag">語彙を増やす</span><span class="tag aud">家庭向け</span></div>
+        <p class="desc">身近なことば40語を絵と文字で見て覚えるカード。ひらがなへの興味を高めながら、語彙にも触れられます。</p>
+        <ul class="points"><li>絵と文字が同時に見え、文字への入口に</li><li>40語と手頃な分量で始めやすい</li><li>「言わせる」より一緒に遊ぶ道具として使う設計</li></ul>
+        <p class="caution">注意点：文字学習が目的の教材です。ことばの理解そのものには絵カードの併用を。</p>
+        <a class="source-link" href="/articles/23sai/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4774327204/ref=cm_sw_r_as_gl_api_gl_i_XJD6GJZT1YPEFZBBVE54?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774327204" data-placement="finder-button" aria-label="ひらがなことばカード1集をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-symbol1000" data-cat="視覚支援" data-aud="支援者|家庭" data-name="視覚シンボルで楽々コミュニケーション（シンボル1000・CD-ROM付き）" data-maker="ドロップレット・プロジェクト" data-asin="4907576080" data-description="意思伝達や予定提示に使える視覚シンボル「ドロップス」1000点とデータ集。絵カードや支度ボードを自作したい現場の定番です。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4907576080?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4907576080" data-placement="finder-image" style="background:#5b8c5a" aria-label="視覚シンボルで楽々コミュニケーション（シンボル1000・CD-ROM付き）をAmazonで見る"><span class="tile-glyph" aria-hidden="true">視</span><img src="https://images-na.ssl-images-amazon.com/images/P/4907576080.09.LZZZZZZZ.jpg" alt="視覚シンボルで楽々コミュニケーション（シンボル1000・CD-ROM付き）の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>視覚シンボルで楽々コミュニケーション（シンボル1000・CD-ROM付き）</h3><p class="maker">ドロップレット・プロジェクト</p></div>
+        <div class="tags"><span class="tag">視覚支援</span><span class="tag aud">支援者向け</span><span class="tag aud">家庭向け</span></div>
+        <p class="desc">意思伝達や予定提示に使える視覚シンボル「ドロップス」1000点とデータ集。絵カードや支度ボードを自作したい現場の定番です。</p>
+        <ul class="points"><li>シンボルが豊富で、生活場面を広くカバー</li><li>印刷して家庭・園・事業所で統一した絵を使える</li><li>コミュニケーション支援の土台づくりに</li></ul>
+        <p class="caution">注意点：自作の手間がかかります。完成品がほしい場合は絵カードセットを。</p>
+        <a class="source-link" href="/articles/visual/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4907576080?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4907576080" data-placement="finder-button" aria-label="視覚シンボルで楽々コミュニケーション（シンボル1000・CD-ROM付き）をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-sst-card" data-cat="伝える力を育てる" data-aud="支援者" data-name="ソーシャルスキルトレーニング絵カード 連続絵カード 小学生低学年版1" data-maker="ことばと発達の学習室M" data-asin="4909375015" data-description="3枚の絵カードで場面の流れを考える連続絵カード。状況理解や気持ちの推測など、社会性の学習に使う教材です。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4909375015/ref=cm_sw_r_ffobk_cso_cp_apan_dp_BFX86VBHW99AR3VA188R?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4909375015" data-placement="finder-image" style="background:#8a6bb5" aria-label="ソーシャルスキルトレーニング絵カード 連続絵カード 小学生低学年版1をAmazonで見る"><span class="tile-glyph" aria-hidden="true">話</span><img src="https://images-na.ssl-images-amazon.com/images/P/4909375015.09.LZZZZZZZ.jpg" alt="ソーシャルスキルトレーニング絵カード 連続絵カード 小学生低学年版1の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>ソーシャルスキルトレーニング絵カード 連続絵カード 小学生低学年版1</h3><p class="maker">ことばと発達の学習室M</p></div>
+        <div class="tags"><span class="tag">伝える力を育てる</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">3枚の絵カードで場面の流れを考える連続絵カード。状況理解や気持ちの推測など、社会性の学習に使う教材です。</p>
+        <ul class="points"><li>場面の順序・因果をことばで整理する練習に</li><li>他のセットと組み合わせて年間指導にも</li><li>小学生低学年の支援場面に合わせた内容</li></ul>
+        <p class="caution">注意点：対象は小学生低学年。就学前のお子さんには難易度確認を。</p>
+        
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4909375015/ref=cm_sw_r_ffobk_cso_cp_apan_dp_BFX86VBHW99AR3VA188R?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4909375015" data-placement="finder-button" aria-label="ソーシャルスキルトレーニング絵カード 連続絵カード 小学生低学年版1をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4031024401" data-cat="絵本・読み聞かせ" data-aud="家庭|支援者" data-name="じゃあじゃあびりびり" data-maker="偕成社（まついのりこ）" data-asin="4031024401" data-description="大きな絵と身近な音が登場する赤ちゃん絵本。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4031024401?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4031024401" data-placement="finder-image" style="background:#c65d8f" aria-label="じゃあじゃあびりびりをAmazonで見る"><span class="tile-glyph" aria-hidden="true">本</span><img src="https://images-na.ssl-images-amazon.com/images/P/4031024401.09.LZZZZZZZ.jpg" alt="じゃあじゃあびりびりの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>じゃあじゃあびりびり</h3><p class="maker">偕成社（まついのりこ）</p></div>
+        <div class="tags"><span class="tag">絵本・読み聞かせ</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">大きな絵と身近な音が登場する赤ちゃん絵本。</p>
+        <ul class="points"><li>音のまねや視線の共有を楽しめる</li><li>絵を見て音を添える短いやりとりに</li></ul>
+        <p class="caution">注意点：言わせようとせず、一緒に音や絵を楽しみましょう。</p>
+        <a class="source-link" href="/articles/ehon/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4031024401?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4031024401" data-placement="finder-button" aria-label="じゃあじゃあびりびりをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-b0bd3gw7s8" data-cat="知育玩具・遊び" data-aud="家庭|支援者" data-name="くるくるチャイム" data-maker="くもん出版" data-asin="B0BD3GW7S8" data-description="ボールを入れると転がり、チャイムの音が鳴るおもちゃ。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/B0BD3GW7S8?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0BD3GW7S8" data-placement="finder-image" style="background:#d9a441" aria-label="くるくるチャイムをAmazonで見る"><span class="tile-glyph" aria-hidden="true">遊</span><img src="https://images-na.ssl-images-amazon.com/images/P/B0BD3GW7S8.09.LZZZZZZZ.jpg" alt="くるくるチャイムの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>くるくるチャイム</h3><p class="maker">くもん出版</p></div>
+        <div class="tags"><span class="tag">知育玩具・遊び</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">ボールを入れると転がり、チャイムの音が鳴るおもちゃ。</p>
+        <ul class="points"><li>入れる・目で追う動作を繰り返せる</li><li>動きに合わせてことばを添えやすい</li></ul>
+        <p class="caution">注意点：対象年齢と安全上の注意を確認し、大人が見守って遊びましょう。</p>
+        <a class="source-link" href="/articles/toys/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/B0BD3GW7S8?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0BD3GW7S8" data-placement="finder-button" aria-label="くるくるチャイムをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-b0clqx6xdt" data-cat="知育玩具・遊び" data-aud="家庭|支援者" data-name="STEP0 はじめてのパズルはめ絵" data-maker="くもん出版" data-asin="B0CLQX6XDT" data-description="動物や乗り物の絵が付いた、形合わせのパズル。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/B0CLQX6XDT?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0CLQX6XDT" data-placement="finder-image" style="background:#d9a441" aria-label="STEP0 はじめてのパズルはめ絵をAmazonで見る"><span class="tile-glyph" aria-hidden="true">遊</span><img src="https://images-na.ssl-images-amazon.com/images/P/B0CLQX6XDT.09.LZZZZZZZ.jpg" alt="STEP0 はじめてのパズルはめ絵の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>STEP0 はじめてのパズルはめ絵</h3><p class="maker">くもん出版</p></div>
+        <div class="tags"><span class="tag">知育玩具・遊び</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">動物や乗り物の絵が付いた、形合わせのパズル。</p>
+        <ul class="points"><li>はめる・外す遊びに名前や擬音を添えられる</li><li>興味のある絵からやりとりを始めやすい</li></ul>
+        <p class="caution">注意点：ピースの誤飲に注意し、対象年齢・使用上の注意を確認してください。</p>
+        <a class="source-link" href="/articles/toys/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/B0CLQX6XDT?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0CLQX6XDT" data-placement="finder-button" aria-label="STEP0 はじめてのパズルはめ絵をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4893094521" data-cat="絵本・読み聞かせ" data-aud="家庭|支援者" data-name="だるまさんと" data-maker="ブロンズ新社（かがくいひろし）" data-asin="4893094521" data-description="繰り返しのリズムや楽しい動きが登場する絵本。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4893094521?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4893094521" data-placement="finder-image" style="background:#c65d8f" aria-label="だるまさんとをAmazonで見る"><span class="tile-glyph" aria-hidden="true">本</span><img src="https://images-na.ssl-images-amazon.com/images/P/4893094521.09.LZZZZZZZ.jpg" alt="だるまさんとの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>だるまさんと</h3><p class="maker">ブロンズ新社（かがくいひろし）</p></div>
+        <div class="tags"><span class="tag">絵本・読み聞かせ</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">繰り返しのリズムや楽しい動きが登場する絵本。</p>
+        <ul class="points"><li>ページをめくる前の間を楽しめる</li><li>まねっこや体の動きに広げやすい</li></ul>
+        <p class="caution">注意点：子どもの反応に合わせて進め、発声を強制しないようにしましょう。</p>
+        <a class="source-link" href="/articles/ehon/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4893094521?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4893094521" data-placement="finder-button" aria-label="だるまさんとをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4834008991" data-cat="絵本・読み聞かせ" data-aud="家庭|支援者" data-name="きんぎょが にげた" data-maker="福音館書店（五味太郎）" data-asin="4834008991" data-description="ページの中に隠れたきんぎょを探す絵本。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4834008991?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4834008991" data-placement="finder-image" style="background:#c65d8f" aria-label="きんぎょが にげたをAmazonで見る"><span class="tile-glyph" aria-hidden="true">本</span><img src="https://images-na.ssl-images-amazon.com/images/P/4834008991.09.LZZZZZZZ.jpg" alt="きんぎょが にげたの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>きんぎょが にげた</h3><p class="maker">福音館書店（五味太郎）</p></div>
+        <div class="tags"><span class="tag">絵本・読み聞かせ</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">ページの中に隠れたきんぎょを探す絵本。</p>
+        <ul class="points"><li>探す・指さすやりとりに使いやすい</li><li>見つけた場面で自然に声を添えられる</li></ul>
+        <p class="caution">注意点：答えを急がせず、見つける過程そのものを楽しみましょう。</p>
+        <a class="source-link" href="/articles/ehon/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4834008991?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4834008991" data-placement="finder-button" aria-label="きんぎょが にげたをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4772100318" data-cat="絵本・読み聞かせ" data-aud="家庭|支援者" data-name="しろくまちゃんのほっとけーき" data-maker="こぐま社" data-asin="4772100318" data-description="ホットケーキ作りの動作や音が描かれる絵本。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4772100318?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4772100318" data-placement="finder-image" style="background:#c65d8f" aria-label="しろくまちゃんのほっとけーきをAmazonで見る"><span class="tile-glyph" aria-hidden="true">本</span><img src="https://images-na.ssl-images-amazon.com/images/P/4772100318.09.LZZZZZZZ.jpg" alt="しろくまちゃんのほっとけーきの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>しろくまちゃんのほっとけーき</h3><p class="maker">こぐま社</p></div>
+        <div class="tags"><span class="tag">絵本・読み聞かせ</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">ホットケーキ作りの動作や音が描かれる絵本。</p>
+        <ul class="points"><li>生活動作を表す語に触れやすい</li><li>実体験やごっこ遊びに広げられる</li></ul>
+        <p class="caution">注意点：絵本の対象年齢と子どもの興味に合わせて使いましょう。</p>
+        <a class="source-link" href="/articles/ehon/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4772100318?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4772100318" data-placement="finder-button" aria-label="しろくまちゃんのほっとけーきをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4418207147" data-cat="視覚支援" data-aud="家庭|支援者" data-name="PriPri発達支援 絵カード⑥ ルール・約束" data-maker="世界文化社" data-asin="4418207147" data-description="園や家庭で必要になるルールや約束を絵で示すカード。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4418207147?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4418207147" data-placement="finder-image" style="background:#5b8c5a" aria-label="PriPri発達支援 絵カード⑥ ルール・約束をAmazonで見る"><span class="tile-glyph" aria-hidden="true">視</span><img src="https://images-na.ssl-images-amazon.com/images/P/4418207147.09.LZZZZZZZ.jpg" alt="PriPri発達支援 絵カード⑥ ルール・約束の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>PriPri発達支援 絵カード⑥ ルール・約束</h3><p class="maker">世界文化社</p></div>
+        <div class="tags"><span class="tag">視覚支援</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">園や家庭で必要になるルールや約束を絵で示すカード。</p>
+        <ul class="points"><li>集団場面の約束を視覚的に確認できる</li><li>場面に合ったカードを選びやすい</li></ul>
+        <p class="caution">注意点：カードだけで理解を求めず、実際の場面に合わせて提示しましょう。</p>
+        <a class="source-link" href="/articles/visual/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4418207147?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4418207147" data-placement="finder-button" aria-label="PriPri発達支援 絵カード⑥ ルール・約束をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-440507268x" data-cat="視覚支援" data-aud="家庭|支援者" data-name="カモさんのイラストカードまるごとBOOK" data-maker="しんせい保育の本" data-asin="440507268X" data-description="保育や療育の場面で活用するイラストカードの自作素材集。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/440507268X?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="440507268X" data-placement="finder-image" style="background:#5b8c5a" aria-label="カモさんのイラストカードまるごとBOOKをAmazonで見る"><span class="tile-glyph" aria-hidden="true">視</span><img src="https://images-na.ssl-images-amazon.com/images/P/440507268X.09.LZZZZZZZ.jpg" alt="カモさんのイラストカードまるごとBOOKの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>カモさんのイラストカードまるごとBOOK</h3><p class="maker">しんせい保育の本</p></div>
+        <div class="tags"><span class="tag">視覚支援</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">保育や療育の場面で活用するイラストカードの自作素材集。</p>
+        <ul class="points"><li>生活動作や予定のカード作りに使える</li><li>必要な絵を選んで準備できる</li></ul>
+        <p class="caution">注意点：完成品ではないため、印刷・切り分けの手間と使用条件を確認してください。</p>
+        <a class="source-link" href="/articles/visual/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/440507268X?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="440507268X" data-placement="finder-button" aria-label="カモさんのイラストカードまるごとBOOKをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-b0dfw7shzp" data-cat="時間・生活の見通し" data-aud="家庭|支援者" data-name="お支度ボード おしたくタイムボード" data-maker="ドリテック" data-asin="B0DFW7SHZP" data-description="やることとできたことを見える形で確認するお支度ボード。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/B0DFW7SHZP?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0DFW7SHZP" data-placement="finder-image" style="background:#4a7fb5" aria-label="お支度ボード おしたくタイムボードをAmazonで見る"><span class="tile-glyph" aria-hidden="true">時</span><img src="https://images-na.ssl-images-amazon.com/images/P/B0DFW7SHZP.09.LZZZZZZZ.jpg" alt="お支度ボード おしたくタイムボードの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>お支度ボード おしたくタイムボード</h3><p class="maker">ドリテック</p></div>
+        <div class="tags"><span class="tag">時間・生活の見通し</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">やることとできたことを見える形で確認するお支度ボード。</p>
+        <ul class="points"><li>朝の支度など繰り返す生活の流れを示せる</li><li>終わったことを自分で確認するきっかけに</li></ul>
+        <p class="caution">注意点：仕様・付属品を購入前に確認してください。</p>
+        <a class="source-link" href="/articles/visual/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/B0DFW7SHZP?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0DFW7SHZP" data-placement="finder-button" aria-label="お支度ボード おしたくタイムボードをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-b07x3tvjm8" data-cat="時間・生活の見通し" data-aud="家庭|支援者" data-name="時っ感タイマー トキ・サポ 10cm LV-3062-MB" data-maker="ソニック" data-asin="B07X3TVJM8" data-description="色の面積が減ることで残り時間を表す視覚タイマー。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/B07X3TVJM8?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B07X3TVJM8" data-placement="finder-image" style="background:#4a7fb5" aria-label="時っ感タイマー トキ・サポ 10cm LV-3062-MBをAmazonで見る"><span class="tile-glyph" aria-hidden="true">時</span><img src="https://images-na.ssl-images-amazon.com/images/P/B07X3TVJM8.09.LZZZZZZZ.jpg" alt="時っ感タイマー トキ・サポ 10cm LV-3062-MBの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>時っ感タイマー トキ・サポ 10cm LV-3062-MB</h3><p class="maker">ソニック</p></div>
+        <div class="tags"><span class="tag">時間・生活の見通し</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">色の面積が減ることで残り時間を表す視覚タイマー。</p>
+        <ul class="points"><li>数字が読めない段階でも時間の量を示しやすい</li><li>切り替えや待ち時間の見通しづくりに</li></ul>
+        <p class="caution">注意点：アラーム音に敏感な場合は音や設定を確認してください。</p>
+        <a class="source-link" href="/articles/visual/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/B07X3TVJM8?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B07X3TVJM8" data-placement="finder-button" aria-label="時っ感タイマー トキ・サポ 10cm LV-3062-MBをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4774313122" data-cat="語彙を増やす" data-aud="家庭|支援者" data-name="自然図鑑カード 動物カード" data-maker="くもん出版" data-asin="4774313122" data-description="動物の名前や特徴を見て確認できる図鑑カード。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4774313122?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774313122" data-placement="finder-image" style="background:#0e5a63" aria-label="自然図鑑カード 動物カードをAmazonで見る"><span class="tile-glyph" aria-hidden="true">語</span><img src="https://images-na.ssl-images-amazon.com/images/P/4774313122.09.LZZZZZZZ.jpg" alt="自然図鑑カード 動物カードの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>自然図鑑カード 動物カード</h3><p class="maker">くもん出版</p></div>
+        <div class="tags"><span class="tag">語彙を増やす</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">動物の名前や特徴を見て確認できる図鑑カード。</p>
+        <ul class="points"><li>動物の名前を聞いたり選んだりする遊びに</li><li>鳴きまねや動物園の体験にもつなげられる</li></ul>
+        <p class="caution">注意点：関心のある動物から始め、名前を覚えることだけを目的にしないようにしましょう。</p>
+        <a class="source-link" href="/articles/23sai/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4774313122?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774313122" data-placement="finder-button" aria-label="自然図鑑カード 動物カードをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4774312800" data-cat="語彙を増やす" data-aud="家庭|支援者" data-name="反対ことばカード" data-maker="くもん出版" data-asin="4774312800" data-description="日常で使う反対の意味を絵で比べるカード。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4774312800?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774312800" data-placement="finder-image" style="background:#0e5a63" aria-label="反対ことばカードをAmazonで見る"><span class="tile-glyph" aria-hidden="true">語</span><img src="https://images-na.ssl-images-amazon.com/images/P/4774312800.09.LZZZZZZZ.jpg" alt="反対ことばカードの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>反対ことばカード</h3><p class="maker">くもん出版</p></div>
+        <div class="tags"><span class="tag">語彙を増やす</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">日常で使う反対の意味を絵で比べるカード。</p>
+        <ul class="points"><li>大きさや位置などの対になる語を比べられる</li><li>物の名前と様子を組み合わせる遊びに</li></ul>
+        <p class="caution">注意点：単語や意味の理解の段階に合わせ、難しい対は後回しにしましょう。</p>
+        <a class="source-link" href="/articles/23sai/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4774312800?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774312800" data-placement="finder-button" aria-label="反対ことばカードをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-b08krzbgb4" data-cat="時間・生活の見通し" data-aud="家庭|支援者" data-name="時っ感タイマー トキ・サポ 時計プラス LV-3521-I" data-maker="ソニック" data-asin="B08KRZBGB4" data-description="視覚タイマーと時計表示を組み合わせたモデル。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/B08KRZBGB4?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08KRZBGB4" data-placement="finder-image" style="background:#4a7fb5" aria-label="時っ感タイマー トキ・サポ 時計プラス LV-3521-IをAmazonで見る"><span class="tile-glyph" aria-hidden="true">時</span><img src="https://images-na.ssl-images-amazon.com/images/P/B08KRZBGB4.09.LZZZZZZZ.jpg" alt="時っ感タイマー トキ・サポ 時計プラス LV-3521-Iの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>時っ感タイマー トキ・サポ 時計プラス LV-3521-I</h3><p class="maker">ソニック</p></div>
+        <div class="tags"><span class="tag">時間・生活の見通し</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">視覚タイマーと時計表示を組み合わせたモデル。</p>
+        <ul class="points"><li>残り時間と現在時刻を一緒に示せる</li><li>勉強や活動の区切りの目安になる</li></ul>
+        <p class="caution">注意点：アラームの仕様や設置場所を確認してください。</p>
+        <a class="source-link" href="/articles/timer/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/B08KRZBGB4?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08KRZBGB4" data-placement="finder-button" aria-label="時っ感タイマー トキ・サポ 時計プラス LV-3521-IをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-b08r86chx4" data-cat="時間・生活の見通し" data-aud="家庭|支援者" data-name="勉強タイマー タイムアップ2 T-580WT" data-maker="ドリテック" data-asin="B08R86CHX4" data-description="大きな数字表示を備えた学習用デジタルタイマー。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/B08R86CHX4?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08R86CHX4" data-placement="finder-image" style="background:#4a7fb5" aria-label="勉強タイマー タイムアップ2 T-580WTをAmazonで見る"><span class="tile-glyph" aria-hidden="true">時</span><img src="https://images-na.ssl-images-amazon.com/images/P/B08R86CHX4.09.LZZZZZZZ.jpg" alt="勉強タイマー タイムアップ2 T-580WTの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>勉強タイマー タイムアップ2 T-580WT</h3><p class="maker">ドリテック</p></div>
+        <div class="tags"><span class="tag">時間・生活の見通し</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">大きな数字表示を備えた学習用デジタルタイマー。</p>
+        <ul class="points"><li>カウントアップ・ダウンの用途に使える</li><li>課題にかかった時間の確認にも</li></ul>
+        <p class="caution">注意点：数字の意味がまだ難しい子には色面が減るタイプも検討しましょう。</p>
+        <a class="source-link" href="/articles/timer/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/B08R86CHX4?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08R86CHX4" data-placement="finder-button" aria-label="勉強タイマー タイムアップ2 T-580WTをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-b095q2gdvr" data-cat="時間・生活の見通し" data-aud="家庭|支援者" data-name="スタディクロック DC-53" data-maker="くもん出版" data-asin="B095Q2GDVR" data-description="時と分が色分けされた、時刻を学ぶための時計。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/B095Q2GDVR?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B095Q2GDVR" data-placement="finder-image" style="background:#4a7fb5" aria-label="スタディクロック DC-53をAmazonで見る"><span class="tile-glyph" aria-hidden="true">時</span><img src="https://images-na.ssl-images-amazon.com/images/P/B095Q2GDVR.09.LZZZZZZZ.jpg" alt="スタディクロック DC-53の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>スタディクロック DC-53</h3><p class="maker">くもん出版</p></div>
+        <div class="tags"><span class="tag">時間・生活の見通し</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">時と分が色分けされた、時刻を学ぶための時計。</p>
+        <ul class="points"><li>針と数字の対応を確認しやすい</li><li>生活の区切りを時計で示す場面に</li></ul>
+        <p class="caution">注意点：時刻の学習と残り時間の提示は目的が異なります。必要に応じてタイマーと使い分けましょう。</p>
+        <a class="source-link" href="/articles/timer/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/B095Q2GDVR?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B095Q2GDVR" data-placement="finder-button" aria-label="スタディクロック DC-53をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-b08qrdjdhz" data-cat="教材作り" data-aud="家庭|支援者" data-name="ラミネーター A4対応 LM42X" data-maker="アイリスオーヤマ" data-asin="B08QRDJDHZ" data-description="印刷した絵カードや予定表をラミネートする機器。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/B08QRDJDHZ?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08QRDJDHZ" data-placement="finder-image" style="background:#5f6f78" aria-label="ラミネーター A4対応 LM42XをAmazonで見る"><span class="tile-glyph" aria-hidden="true">作</span><img src="https://images-na.ssl-images-amazon.com/images/P/B08QRDJDHZ.09.LZZZZZZZ.jpg" alt="ラミネーター A4対応 LM42Xの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>ラミネーター A4対応 LM42X</h3><p class="maker">アイリスオーヤマ</p></div>
+        <div class="tags"><span class="tag">教材作り</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">印刷した絵カードや予定表をラミネートする機器。</p>
+        <ul class="points"><li>繰り返し使う教材の保護に</li><li>支援場面に合わせた教材を自作できる</li></ul>
+        <p class="caution">注意点：熱を使うため大人が操作し、対応フィルムや機器の注意事項を確認してください。</p>
+        <a class="source-link" href="/articles/free/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/B08QRDJDHZ?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08QRDJDHZ" data-placement="finder-button" aria-label="ラミネーター A4対応 LM42XをAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4892402583" data-cat="保護者向けの本" data-aud="家庭|支援者" data-name="ことばをはぐくむ―発達に遅れのある子どもたちのために 新装版" data-maker="ぶどう社（中川信子）" data-asin="4892402583" data-description="日常生活の中でことばを育む関わり方をまとめた本。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4892402583?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4892402583" data-placement="finder-image" style="background:#7fae9b" aria-label="ことばをはぐくむ―発達に遅れのある子どもたちのために 新装版をAmazonで見る"><span class="tile-glyph" aria-hidden="true">読</span><img src="https://images-na.ssl-images-amazon.com/images/P/4892402583.09.LZZZZZZZ.jpg" alt="ことばをはぐくむ―発達に遅れのある子どもたちのために 新装版の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>ことばをはぐくむ―発達に遅れのある子どもたちのために 新装版</h3><p class="maker">ぶどう社（中川信子）</p></div>
+        <div class="tags"><span class="tag">保護者向けの本</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">日常生活の中でことばを育む関わり方をまとめた本。</p>
+        <ul class="points"><li>家庭や園での関わり方を考える入口に</li><li>子どもの様子と日常のやりとりを見直せる</li></ul>
+        <p class="caution">注意点：個別の評価や支援計画の代わりではありません。</p>
+        <a class="source-link" href="/articles/books/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4892402583?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4892402583" data-placement="finder-button" aria-label="ことばをはぐくむ―発達に遅れのある子どもたちのために 新装版をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4761408308" data-cat="支援者向けの本" data-aud="支援者" data-name="学校でできる言語・コミュニケーション発達支援入門" data-maker="学苑社（池田泰子 編著）" data-asin="4761408308" data-description="学校・園の言語とコミュニケーション支援を扱う入門書。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4761408308?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4761408308" data-placement="finder-image" style="background:#8a6bb5" aria-label="学校でできる言語・コミュニケーション発達支援入門をAmazonで見る"><span class="tile-glyph" aria-hidden="true">学</span><img src="https://images-na.ssl-images-amazon.com/images/P/4761408308.09.LZZZZZZZ.jpg" alt="学校でできる言語・コミュニケーション発達支援入門の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>学校でできる言語・コミュニケーション発達支援入門</h3><p class="maker">学苑社（池田泰子 編著）</p></div>
+        <div class="tags"><span class="tag">支援者向けの本</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">学校・園の言語とコミュニケーション支援を扱う入門書。</p>
+        <ul class="points"><li>事例を通じて支援領域を学べる</li><li>学校や園との連携の視点を整理できる</li></ul>
+        <p class="caution">注意点：個別の対応は評価や支援方針に基づいて検討してください。</p>
+        <a class="source-link" href="/articles/books/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4761408308?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4761408308" data-placement="finder-button" aria-label="学校でできる言語・コミュニケーション発達支援入門をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4763930583" data-cat="支援者向けの本" data-aud="支援者" data-name="子どものことばを育てる―聞こえの問題に役立つ知識と訓練・指導" data-maker="協同医書出版社" data-asin="4763930583" data-description="聞こえの仕組みや子どもの言語発達・言語指導を扱う専門書。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4763930583?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4763930583" data-placement="finder-image" style="background:#8a6bb5" aria-label="子どものことばを育てる―聞こえの問題に役立つ知識と訓練・指導をAmazonで見る"><span class="tile-glyph" aria-hidden="true">学</span><img src="https://images-na.ssl-images-amazon.com/images/P/4763930583.09.LZZZZZZZ.jpg" alt="子どものことばを育てる―聞こえの問題に役立つ知識と訓練・指導の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>子どものことばを育てる―聞こえの問題に役立つ知識と訓練・指導</h3><p class="maker">協同医書出版社</p></div>
+        <div class="tags"><span class="tag">支援者向けの本</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">聞こえの仕組みや子どもの言語発達・言語指導を扱う専門書。</p>
+        <ul class="points"><li>聞こえと言語発達の基礎を確認できる</li><li>乳幼児期から就学期の支援を考える資料に</li></ul>
+        <p class="caution">注意点：聞こえの評価や医療・療育の判断には専門家への相談が必要です。</p>
+        <a class="source-link" href="/articles/books/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4763930583?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4763930583" data-placement="finder-button" aria-label="子どものことばを育てる―聞こえの問題に役立つ知識と訓練・指導をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4767945550" data-cat="支援者向けの本" data-aud="支援者" data-name="小児発声発語障害（クリア言語聴覚療法5）" data-maker="建帛社" data-asin="4767945550" data-description="小児の発声・発語の評価と支援を扱う専門書。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4767945550?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4767945550" data-placement="finder-image" style="background:#8a6bb5" aria-label="小児発声発語障害（クリア言語聴覚療法5）をAmazonで見る"><span class="tile-glyph" aria-hidden="true">学</span><img src="https://images-na.ssl-images-amazon.com/images/P/4767945550.09.LZZZZZZZ.jpg" alt="小児発声発語障害（クリア言語聴覚療法5）の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>小児発声発語障害（クリア言語聴覚療法5）</h3><p class="maker">建帛社</p></div>
+        <div class="tags"><span class="tag">支援者向けの本</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">小児の発声・発語の評価と支援を扱う専門書。</p>
+        <ul class="points"><li>情報収集・検査・言語症状の整理に</li><li>発話や構音の臨床を体系的に学ぶ資料に</li></ul>
+        <p class="caution">注意点：専門職向けの資料です。家庭で訓練を自己判断するための本ではありません。</p>
+        <a class="source-link" href="/articles/books/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4767945550?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4767945550" data-placement="finder-button" aria-label="小児発声発語障害（クリア言語聴覚療法5）をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4774313041" data-cat="語彙を増やす" data-aud="家庭|支援者" data-name="生活図鑑カード くだもの やさいカード 1集" data-maker="くもん出版" data-asin="4774313041" data-description="身近な果物や野菜を扱う図鑑カード。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4774313041?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774313041" data-placement="finder-image" style="background:#0e5a63" aria-label="生活図鑑カード くだもの やさいカード 1集をAmazonで見る"><span class="tile-glyph" aria-hidden="true">語</span><img src="https://images-na.ssl-images-amazon.com/images/P/4774313041.09.LZZZZZZZ.jpg" alt="生活図鑑カード くだもの やさいカード 1集の商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>生活図鑑カード くだもの やさいカード 1集</h3><p class="maker">くもん出版</p></div>
+        <div class="tags"><span class="tag">語彙を増やす</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">身近な果物や野菜を扱う図鑑カード。</p>
+        <ul class="points"><li>食べ物の名前を聞く・選ぶ遊びに</li><li>実物と絵を見比べる活動に使える</li></ul>
+        <p class="caution">注意点：食事や買い物など実際の場面と組み合わせましょう。</p>
+        <a class="source-link" href="/articles/starter/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4774313041?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774313041" data-placement="finder-button" aria-label="生活図鑑カード くだもの やさいカード 1集をAmazonで見る">Amazonで見る</a></div>
+      </article>
+      <article class="product" id="product-asin-4893094319" data-cat="絵本・読み聞かせ" data-aud="家庭|支援者" data-name="だるまさんが" data-maker="ブロンズ新社（かがくいひろし）" data-asin="4893094319" data-description="短いことばとページをめくる楽しさが中心の絵本。">
+        <a class="product-img" href="https://www.amazon.co.jp/dp/4893094319?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4893094319" data-placement="finder-image" style="background:#c65d8f" aria-label="だるまさんがをAmazonで見る"><span class="tile-glyph" aria-hidden="true">本</span><img src="https://images-na.ssl-images-amazon.com/images/P/4893094319.09.LZZZZZZZ.jpg" alt="だるまさんがの商品画像" loading="lazy" decoding="async" width="500" height="500"></a>
+        <div><h3>だるまさんが</h3><p class="maker">ブロンズ新社（かがくいひろし）</p></div>
+        <div class="tags"><span class="tag">絵本・読み聞かせ</span><span class="tag aud">家庭向け</span><span class="tag aud">支援者向け</span></div>
+        <p class="desc">短いことばとページをめくる楽しさが中心の絵本。</p>
+        <ul class="points"><li>音のリズムや繰り返しを楽しめる</li><li>声や体の動きで参加しやすい</li></ul>
+        <p class="caution">注意点：反応を待ちながら、無理にまねさせず読み進めましょう。</p>
+        <a class="source-link" href="/articles/starter/">関連記事で使い方を読む</a>
+        <div class="product-foot"><span class="price">価格はAmazonで確認</span><a class="amazon-btn" href="https://www.amazon.co.jp/dp/4893094319?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4893094319" data-placement="finder-button" aria-label="だるまさんがをAmazonで見る">Amazonで見る</a></div>
+      </article>
+    </div>
+    <button type="button" class="chip catalog-more" id="catalog-more" aria-controls="product-grid" hidden>さらに表示</button>
     <p class="empty" id="empty-msg">条件に合う教材がありません。絞り込みを変えてみてください。</p>
   </section>
 
@@ -276,12 +602,45 @@ article.post details{margin-bottom:10px}
     <div class="sec-head">
       <span class="kicker">比較表</span>
       <h2 id="compare-h">紹介教材の早見表</h2>
-      <p>目的・向いている人・価格の目安を一覧にしました。迷ったら、まず「目的」が一番近いものから検討してみてください。</p>
+      <p>教材ファインダーの絞り込みと連動します。商品名から詳しい紹介へ、購入先からAmazonの商品ページへ移動できます。</p>
     </div>
     <table class="compare">
-      <thead><tr><th>教材</th><th>目的</th><th>向いている人</th><th>価格の目安</th></tr></thead>
-      <tbody id="compare-body"></tbody>
+      <thead><tr><th>教材</th><th>目的</th><th>向いている人</th><th>価格の目安</th><th>購入先</th></tr></thead>
+      <tbody id="compare-body">
+      <tr data-product-id="product-ekado100"><td data-label="教材"><a class="compare-detail" href="#product-ekado100">ことば絵カード100</a><span class="compare-maker">こぐま会</span></td><td data-label="目的">語彙を増やす</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">3,630円</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/486362865X/ref=cm_sw_r_as_gl_api_gl_i_WGR7DQSE3YMVYQ6Z7XTY?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="486362865X" data-placement="compare" aria-label="ことば絵カード100をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-dokohen"><td data-label="教材"><a class="compare-detail" href="#product-dokohen">伝える力がぐんぐんのびるカード どこがへん？</a><span class="compare-maker">合同出版（鳥居千登勢ほか）</span></td><td data-label="目的">伝える力を育てる</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">3,300円</td><td data-label="購入先"><a class="compare-buy" href="https://amzn.asia/d/dQJlt7t?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4772655239" data-placement="compare" aria-label="伝える力がぐんぐんのびるカード どこがへん？をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asobi53"><td data-label="教材"><a class="compare-detail" href="#product-asobi53">発達障害＆グレーゾーン幼児のことばを引き出す遊び53</a><span class="compare-maker">誠文堂新光社（寺田奈々）</span></td><td data-label="目的">保護者向けの本</td><td data-label="向いている人">家庭</td><td data-label="価格の目安">1,980円</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4416523777?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4416523777" data-placement="compare" aria-label="発達障害＆グレーゾーン幼児のことばを引き出す遊び53をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-ehon-method"><td data-label="教材"><a class="compare-detail" href="#product-ehon-method">ことばを話す力と理解がぐーんと伸びる 魔法の絵本メソッド</a><span class="compare-maker">河出書房新社（矢幡洋）</span></td><td data-label="目的">絵本・読み聞かせ</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4309295401/ref=cm_sw_r_as_gl_apa_gl_i_7H08YFHWZ7T89FHKRBX1?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4309295401" data-placement="compare" aria-label="ことばを話す力と理解がぐーんと伸びる 魔法の絵本メソッドをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-dokodoko"><td data-label="教材"><a class="compare-detail" href="#product-dokodoko">どこかな どこかな？どうぶつ</a><span class="compare-maker">エンブックス（今福理博）</span></td><td data-label="目的">絵本・読み聞かせ</td><td data-label="向いている人">家庭</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4802134258?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4802134258" data-placement="compare" aria-label="どこかな どこかな？どうぶつをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-hiragana-card"><td data-label="教材"><a class="compare-detail" href="#product-hiragana-card">ひらがなことばカード1集</a><span class="compare-maker">くもん出版</span></td><td data-label="目的">語彙を増やす</td><td data-label="向いている人">家庭</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4774327204/ref=cm_sw_r_as_gl_api_gl_i_XJD6GJZT1YPEFZBBVE54?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774327204" data-placement="compare" aria-label="ひらがなことばカード1集をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-symbol1000"><td data-label="教材"><a class="compare-detail" href="#product-symbol1000">視覚シンボルで楽々コミュニケーション（シンボル1000・CD-ROM付き）</a><span class="compare-maker">ドロップレット・プロジェクト</span></td><td data-label="目的">視覚支援</td><td data-label="向いている人">支援者・家庭</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4907576080?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4907576080" data-placement="compare" aria-label="視覚シンボルで楽々コミュニケーション（シンボル1000・CD-ROM付き）をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-sst-card"><td data-label="教材"><a class="compare-detail" href="#product-sst-card">ソーシャルスキルトレーニング絵カード 連続絵カード 小学生低学年版1</a><span class="compare-maker">ことばと発達の学習室M</span></td><td data-label="目的">伝える力を育てる</td><td data-label="向いている人">支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4909375015/ref=cm_sw_r_ffobk_cso_cp_apan_dp_BFX86VBHW99AR3VA188R?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4909375015" data-placement="compare" aria-label="ソーシャルスキルトレーニング絵カード 連続絵カード 小学生低学年版1をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4031024401"><td data-label="教材"><a class="compare-detail" href="#product-asin-4031024401">じゃあじゃあびりびり</a><span class="compare-maker">偕成社（まついのりこ）</span></td><td data-label="目的">絵本・読み聞かせ</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4031024401?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4031024401" data-placement="compare" aria-label="じゃあじゃあびりびりをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-b0bd3gw7s8"><td data-label="教材"><a class="compare-detail" href="#product-asin-b0bd3gw7s8">くるくるチャイム</a><span class="compare-maker">くもん出版</span></td><td data-label="目的">知育玩具・遊び</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/B0BD3GW7S8?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0BD3GW7S8" data-placement="compare" aria-label="くるくるチャイムをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-b0clqx6xdt"><td data-label="教材"><a class="compare-detail" href="#product-asin-b0clqx6xdt">STEP0 はじめてのパズルはめ絵</a><span class="compare-maker">くもん出版</span></td><td data-label="目的">知育玩具・遊び</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/B0CLQX6XDT?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0CLQX6XDT" data-placement="compare" aria-label="STEP0 はじめてのパズルはめ絵をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4893094521"><td data-label="教材"><a class="compare-detail" href="#product-asin-4893094521">だるまさんと</a><span class="compare-maker">ブロンズ新社（かがくいひろし）</span></td><td data-label="目的">絵本・読み聞かせ</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4893094521?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4893094521" data-placement="compare" aria-label="だるまさんとをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4834008991"><td data-label="教材"><a class="compare-detail" href="#product-asin-4834008991">きんぎょが にげた</a><span class="compare-maker">福音館書店（五味太郎）</span></td><td data-label="目的">絵本・読み聞かせ</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4834008991?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4834008991" data-placement="compare" aria-label="きんぎょが にげたをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4772100318"><td data-label="教材"><a class="compare-detail" href="#product-asin-4772100318">しろくまちゃんのほっとけーき</a><span class="compare-maker">こぐま社</span></td><td data-label="目的">絵本・読み聞かせ</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4772100318?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4772100318" data-placement="compare" aria-label="しろくまちゃんのほっとけーきをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4418207147"><td data-label="教材"><a class="compare-detail" href="#product-asin-4418207147">PriPri発達支援 絵カード⑥ ルール・約束</a><span class="compare-maker">世界文化社</span></td><td data-label="目的">視覚支援</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4418207147?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4418207147" data-placement="compare" aria-label="PriPri発達支援 絵カード⑥ ルール・約束をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-440507268x"><td data-label="教材"><a class="compare-detail" href="#product-asin-440507268x">カモさんのイラストカードまるごとBOOK</a><span class="compare-maker">しんせい保育の本</span></td><td data-label="目的">視覚支援</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/440507268X?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="440507268X" data-placement="compare" aria-label="カモさんのイラストカードまるごとBOOKをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-b0dfw7shzp"><td data-label="教材"><a class="compare-detail" href="#product-asin-b0dfw7shzp">お支度ボード おしたくタイムボード</a><span class="compare-maker">ドリテック</span></td><td data-label="目的">時間・生活の見通し</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/B0DFW7SHZP?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B0DFW7SHZP" data-placement="compare" aria-label="お支度ボード おしたくタイムボードをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-b07x3tvjm8"><td data-label="教材"><a class="compare-detail" href="#product-asin-b07x3tvjm8">時っ感タイマー トキ・サポ 10cm LV-3062-MB</a><span class="compare-maker">ソニック</span></td><td data-label="目的">時間・生活の見通し</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/B07X3TVJM8?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B07X3TVJM8" data-placement="compare" aria-label="時っ感タイマー トキ・サポ 10cm LV-3062-MBをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4774313122"><td data-label="教材"><a class="compare-detail" href="#product-asin-4774313122">自然図鑑カード 動物カード</a><span class="compare-maker">くもん出版</span></td><td data-label="目的">語彙を増やす</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4774313122?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774313122" data-placement="compare" aria-label="自然図鑑カード 動物カードをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4774312800"><td data-label="教材"><a class="compare-detail" href="#product-asin-4774312800">反対ことばカード</a><span class="compare-maker">くもん出版</span></td><td data-label="目的">語彙を増やす</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4774312800?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774312800" data-placement="compare" aria-label="反対ことばカードをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-b08krzbgb4"><td data-label="教材"><a class="compare-detail" href="#product-asin-b08krzbgb4">時っ感タイマー トキ・サポ 時計プラス LV-3521-I</a><span class="compare-maker">ソニック</span></td><td data-label="目的">時間・生活の見通し</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/B08KRZBGB4?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08KRZBGB4" data-placement="compare" aria-label="時っ感タイマー トキ・サポ 時計プラス LV-3521-IをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-b08r86chx4"><td data-label="教材"><a class="compare-detail" href="#product-asin-b08r86chx4">勉強タイマー タイムアップ2 T-580WT</a><span class="compare-maker">ドリテック</span></td><td data-label="目的">時間・生活の見通し</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/B08R86CHX4?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08R86CHX4" data-placement="compare" aria-label="勉強タイマー タイムアップ2 T-580WTをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-b095q2gdvr"><td data-label="教材"><a class="compare-detail" href="#product-asin-b095q2gdvr">スタディクロック DC-53</a><span class="compare-maker">くもん出版</span></td><td data-label="目的">時間・生活の見通し</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/B095Q2GDVR?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B095Q2GDVR" data-placement="compare" aria-label="スタディクロック DC-53をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-b08qrdjdhz"><td data-label="教材"><a class="compare-detail" href="#product-asin-b08qrdjdhz">ラミネーター A4対応 LM42X</a><span class="compare-maker">アイリスオーヤマ</span></td><td data-label="目的">教材作り</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/B08QRDJDHZ?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="B08QRDJDHZ" data-placement="compare" aria-label="ラミネーター A4対応 LM42XをAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4892402583"><td data-label="教材"><a class="compare-detail" href="#product-asin-4892402583">ことばをはぐくむ―発達に遅れのある子どもたちのために 新装版</a><span class="compare-maker">ぶどう社（中川信子）</span></td><td data-label="目的">保護者向けの本</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4892402583?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4892402583" data-placement="compare" aria-label="ことばをはぐくむ―発達に遅れのある子どもたちのために 新装版をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4761408308"><td data-label="教材"><a class="compare-detail" href="#product-asin-4761408308">学校でできる言語・コミュニケーション発達支援入門</a><span class="compare-maker">学苑社（池田泰子 編著）</span></td><td data-label="目的">支援者向けの本</td><td data-label="向いている人">支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4761408308?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4761408308" data-placement="compare" aria-label="学校でできる言語・コミュニケーション発達支援入門をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4763930583"><td data-label="教材"><a class="compare-detail" href="#product-asin-4763930583">子どものことばを育てる―聞こえの問題に役立つ知識と訓練・指導</a><span class="compare-maker">協同医書出版社</span></td><td data-label="目的">支援者向けの本</td><td data-label="向いている人">支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4763930583?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4763930583" data-placement="compare" aria-label="子どものことばを育てる―聞こえの問題に役立つ知識と訓練・指導をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4767945550"><td data-label="教材"><a class="compare-detail" href="#product-asin-4767945550">小児発声発語障害（クリア言語聴覚療法5）</a><span class="compare-maker">建帛社</span></td><td data-label="目的">支援者向けの本</td><td data-label="向いている人">支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4767945550?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4767945550" data-placement="compare" aria-label="小児発声発語障害（クリア言語聴覚療法5）をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4774313041"><td data-label="教材"><a class="compare-detail" href="#product-asin-4774313041">生活図鑑カード くだもの やさいカード 1集</a><span class="compare-maker">くもん出版</span></td><td data-label="目的">語彙を増やす</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4774313041?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4774313041" data-placement="compare" aria-label="生活図鑑カード くだもの やさいカード 1集をAmazonで確認">Amazonで確認</a></td></tr>
+      <tr data-product-id="product-asin-4893094319"><td data-label="教材"><a class="compare-detail" href="#product-asin-4893094319">だるまさんが</a><span class="compare-maker">ブロンズ新社（かがくいひろし）</span></td><td data-label="目的">絵本・読み聞かせ</td><td data-label="向いている人">家庭・支援者</td><td data-label="価格の目安">Amazonで確認</td><td data-label="購入先"><a class="compare-buy" href="https://www.amazon.co.jp/dp/4893094319?tag=kotobakyouzai-22" target="_blank" rel="noopener sponsored" data-asin="4893094319" data-placement="compare" aria-label="だるまさんがをAmazonで確認">Amazonで確認</a></td></tr>
+      </tbody>
     </table>
+    <p class="empty" id="compare-empty">条件に合う教材がありません。</p>
+    <button type="button" class="chip catalog-more" id="compare-more" aria-controls="compare-body" hidden>さらに表示</button>
   </section>
 
   <section id="guide" aria-labelledby="guide-h">
@@ -521,8 +880,8 @@ article.post details{margin-bottom:10px}
     <div class="tool-grid">
       <div class="card tool">
         <h3>紹介リンクの設定</h3>
-        <p>このページのAmazon商品リンクには、トラッキングID <strong>kotobakyouzai-22</strong> が組み込まれています。手入力なしで、すべてのリンクが紹介リンクとして機能します。</p>
-        <p class="status show">設定済み：tag=kotobakyouzai-22（全Amazon商品リンクに適用中）</p>
+        <p>このページのAmazon商品リンクには、トラッキングID <strong>kotobakyouzai-22</strong> が組み込まれています。紹介料の計上はAmazonアソシエイトの参加資格・注文条件などに従います。</p>
+        <p class="status show">紹介リンク：tag=kotobakyouzai-22（全Amazon商品リンクに付与）</p>
         <p style="margin-top:14px">紹介料率はカテゴリで決まり、本・おもちゃは3%、Kindle本は8%です（<a href="https://affiliate.amazon.co.jp/help/node/topic/GRXPHT8U84RAYDXZ" target="_blank" rel="noopener">公式の紹介料率表</a>）。リンク経由の購入で、購入者の支払額が上がることはありません。</p>
       </div>
       <div class="card tool">
@@ -727,149 +1086,74 @@ article.post details{margin-bottom:10px}
 <script>
 (function(){
 "use strict";
-var PRODUCTS=[
- {id:"ekado100",name:"ことば絵カード100",maker:"こぐま会",cat:"語彙を増やす",aud:["家庭","支援者"],price:"3,630円",priceNum:3630,color:"#0e5a63",glyph:"絵",
-  img:"https://images-na.ssl-images-amazon.com/images/P/486362865X.09.LZZZZZZZ.jpg",
-  desc:"約12cm角の大判カラー絵カード100枚。野菜・果物・動物・道具など、身近で知っておきたい事物を集めた定番セットです。保護者向け手引書付き。",
-  points:["絵が大きく、指さし・選択の課題に使いやすい","仲間あつめ、しりとり、記憶など遊びの幅が広い","名称の理解から用途の説明まで段階を上げられる"],
-  caution:"裏面の表記はひらがな中心。漢字の読みを扱う場合は文字カードの併用を。",
-  url:"https://www.amazon.co.jp/dp/486362865X/ref=cm_sw_r_as_gl_api_gl_i_WGR7DQSE3YMVYQ6Z7XTY"},
- {id:"dokohen",name:"伝える力がぐんぐんのびるカード どこがへん？",maker:"合同出版（鳥居千登勢ほか）",cat:"伝える力を育てる",aud:["家庭","支援者"],price:"3,300円",priceNum:3300,color:"#e8762d",glyph:"伝",
-  img:"https://images-na.ssl-images-amazon.com/images/P/4772655239.09.LZZZZZZZ.jpg",
-  desc:"3枚のカードから「ちょっとへん」な1枚を見つけて伝える、言語聴覚士が考えたカード教材。全20問・2レベル、60枚入り。対象は4歳から。",
-  points:["「伝えたい」という気持ちからことばを引き出す設計","単語→比較→文章へと表現の段階を上げられる","特別支援教育・ことばの教室・放課後等デイでも活用可能"],
-  caution:"理由をことばで説明する課題のため、単語期のお子さんには大人の手助けを多めに。",
-  url:"https://amzn.asia/d/dQJlt7t"},
- {id:"asobi53",name:"発達障害＆グレーゾーン幼児のことばを引き出す遊び53",maker:"誠文堂新光社（寺田奈々）",cat:"保護者向けの本",aud:["家庭"],price:"1,980円",priceNum:1980,color:"#7fae9b",glyph:"遊",
-  img:"https://images-na.ssl-images-amazon.com/images/P/4416523777.09.LZZZZZZZ.jpg",
-  desc:"言語聴覚士が、おもちゃ・絵本・カードゲームを使った「ことばを引き出す」遊び方を写真付きで紹介。巻末にオリジナル絵カード付き。",
-  points:["おもちゃ33点・絵本20点のセレクトと声かけ例が具体的","ことばの育ちの見通しやQ&Aも収録","まず何をすればいいか分からない家庭の入口に"],
-  caution:"家庭での関わり方の本です。個別の評価・指導の代わりにはなりません。",
-  url:"https://www.amazon.co.jp/dp/4416523777"},
- {id:"ehon-method",name:"ことばを話す力と理解がぐーんと伸びる 魔法の絵本メソッド",maker:"河出書房新社（矢幡洋）",cat:"絵本・読み聞かせ",aud:["家庭","支援者"],price:null,priceNum:null,color:"#c65d8f",glyph:"本",
-  img:"https://images-na.ssl-images-amazon.com/images/P/4309295401.09.LZZZZZZZ.jpg",
-  desc:"ことばの発達を6つのステージに分け、段階ごとの絵本の選び方と読み聞かせ方を紹介する一冊。非言語段階から会話段階まで対応。",
-  points:["発達段階に合った絵本選びの基準が分かる","ステージごとのおすすめ絵本ガイド付き","読み聞かせの声かけのコツが具体的"],
-  caution:"絵本そのものではなく「選び方・読み方」の本です。価格はAmazonでご確認ください。",
-  url:"https://www.amazon.co.jp/dp/4309295401/ref=cm_sw_r_as_gl_apa_gl_i_7H08YFHWZ7T89FHKRBX1"},
- {id:"dokodoko",name:"どこかな どこかな？どうぶつ",maker:"エンブックス（今福理博）",cat:"絵本・読み聞かせ",aud:["家庭"],price:null,priceNum:null,color:"#d9a441",glyph:"探",
-  img:"https://images-na.ssl-images-amazon.com/images/P/4802134258.09.LZZZZZZZ.jpg",
-  desc:"乳幼児の言語発達を研究する発達心理学者が作った指さし遊び絵本。覚えやすい動物105種類が登場し、探して指さす遊びが楽しめます。",
-  points:["指さし期の「共同注意」を引き出しやすい構成","養育者調査をもとに選ばれた動物のラインナップ","親子で探すやりとり自体がことばの時間になる"],
-  caution:"指さしがまだ見られない場合は、絵本の前に専門家への相談も検討を。",
-  url:"https://www.amazon.co.jp/dp/4802134258"},
- {id:"hiragana-card",name:"ひらがなことばカード1集",maker:"くもん出版",cat:"語彙を増やす",aud:["家庭"],price:null,priceNum:null,color:"#4a7fb5",glyph:"あ",
-  img:"https://images-na.ssl-images-amazon.com/images/P/4774327204.09.LZZZZZZZ.jpg",
-  desc:"身近なことば40語を絵と文字で見て覚えるカード。ひらがなへの興味を高めながら、語彙にも触れられます。",
-  points:["絵と文字が同時に見え、文字への入口に","40語と手頃な分量で始めやすい","「言わせる」より一緒に遊ぶ道具として使う設計"],
-  caution:"文字学習が目的の教材です。ことばの理解そのものには絵カードの併用を。",
-  url:"https://www.amazon.co.jp/dp/4774327204/ref=cm_sw_r_as_gl_api_gl_i_XJD6GJZT1YPEFZBBVE54"},
- {id:"symbol1000",name:"視覚シンボルで楽々コミュニケーション（シンボル1000・CD-ROM付き）",maker:"ドロップレット・プロジェクト",cat:"視覚支援",aud:["支援者","家庭"],price:null,priceNum:null,color:"#5b8c5a",glyph:"視",
-  img:"https://images-na.ssl-images-amazon.com/images/P/4907576080.09.LZZZZZZZ.jpg",
-  desc:"意思伝達や予定提示に使える視覚シンボル「ドロップス」1000点とデータ集。絵カードや支度ボードを自作したい現場の定番です。",
-  points:["シンボルが豊富で、生活場面を広くカバー","印刷して家庭・園・事業所で統一した絵を使える","コミュニケーション支援の土台づくりに"],
-  caution:"自作の手間がかかります。完成品がほしい場合は絵カードセットを。",
-  url:"https://www.amazon.co.jp/dp/4907576080"},
- {id:"sst-card",name:"ソーシャルスキルトレーニング絵カード 連続絵カード 小学生低学年版1",maker:"ことばと発達の学習室M",cat:"伝える力を育てる",aud:["支援者"],price:null,priceNum:null,color:"#8a6bb5",glyph:"話",
-  img:"https://images-na.ssl-images-amazon.com/images/P/4909375015.09.LZZZZZZZ.jpg",
-  desc:"3枚の絵カードで場面の流れを考える連続絵カード。状況理解や気持ちの推測など、社会性の学習に使う教材です。",
-  points:["場面の順序・因果をことばで整理する練習に","他のセットと組み合わせて年間指導にも","小学生低学年の支援場面に合わせた内容"],
-  caution:"対象は小学生低学年。就学前のお子さんには難易度確認を。",
-  url:"https://www.amazon.co.jp/dp/4909375015/ref=cm_sw_r_ffobk_cso_cp_apan_dp_BFX86VBHW99AR3VA188R"}
-];
-var CATS=["すべて","語彙を増やす","伝える力を育てる","視覚支援","絵本・読み聞かせ","保護者向けの本"];
-var AUDS=["すべて","家庭","支援者"];
-var state={cat:"すべて",aud:"すべて",tag:"kotobakyouzai-22"};
-var grid=document.getElementById("product-grid");
-var countEl=document.getElementById("result-count");
-var emptyEl=document.getElementById("empty-msg");
-
+var CATS=["すべて","語彙を増やす","伝える力を育てる","視覚支援","絵本・読み聞かせ","知育玩具・遊び","時間・生活の見通し","保護者向けの本","支援者向けの本","教材作り"];
+var AUDS=["すべて","家庭","支援者"], LIMIT=12, state={cat:"すべて",aud:"すべて",query:"",limit:LIMIT};
+var grid=document.getElementById("product-grid"), cards=Array.prototype.slice.call(grid.querySelectorAll(".product"));
+var rows=Array.prototype.slice.call(document.querySelectorAll("#compare-body tr")), countEl=document.getElementById("result-count");
+var emptyEl=document.getElementById("empty-msg"), compareEmpty=document.getElementById("compare-empty");
+var queryEl=document.getElementById("catalog-query"), more=document.getElementById("catalog-more"), compareMore=document.getElementById("compare-more");
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
-function linkFor(p){
-  if(!state.tag)return p.url;
-  var sep=p.url.indexOf("?")>=0?"&":"?";
-  return p.url+sep+"tag="+encodeURIComponent(state.tag);
+function normalize(value){return String(value||"").normalize("NFKC").toLowerCase().trim();}
+function matches(card){
+  var d=card.dataset;
+  if(state.cat!=="すべて"&&d.cat!==state.cat)return false;
+  if(state.aud!=="すべて"&&d.aud.split("|").indexOf(state.aud)<0)return false;
+  var hay=normalize([d.name,d.maker,d.cat,d.description,card.textContent].join(" "));
+  return normalize(state.query).split(/\s+/).every(function(token){return hay.indexOf(token)>=0;});
 }
-function renderFilters(containerId,items,key){
-  var box=document.getElementById(containerId);
-  items.forEach(function(item){
-    var b=el("button","chip",item);
-    b.type="button";
-    b.setAttribute("aria-pressed",state[key]===item?"true":"false");
-    b.addEventListener("click",function(){
-      state[key]=item;
-      Array.prototype.forEach.call(box.querySelectorAll(".chip"),function(c){
-        c.setAttribute("aria-pressed",c.textContent===item?"true":"false");
-      });
-      render();
+function syncChips(){
+  [["cat-filters","cat"],["aud-filters","aud"]].forEach(function(pair){
+    Array.prototype.forEach.call(document.querySelectorAll("#"+pair[0]+" .chip"),function(button){
+      button.setAttribute("aria-pressed",String(button.textContent===state[pair[1]]));
     });
-    box.appendChild(b);
   });
 }
 function render(){
-  grid.innerHTML="";
-  var list=PRODUCTS.filter(function(p){
-    return (state.cat==="すべて"||p.cat===state.cat)&&(state.aud==="すべて"||p.aud.indexOf(state.aud)>=0);
-  });
-  countEl.textContent=list.length+"件の教材を表示しています";
+  var list=cards.filter(matches), visible=list.slice(0,state.limit), shown={};
+  visible.forEach(function(c){shown[c.id]=true;});
+  cards.forEach(function(c){c.hidden=!shown[c.id];});
+  rows.forEach(function(r){r.hidden=!shown[r.dataset.productId];});
+  countEl.textContent=list.length+"件中 "+visible.length+"件を表示しています";
   emptyEl.style.display=list.length?"none":"block";
-  list.forEach(function(p){
-    var card=el("article","product");
-    var imgLink=el("a","product-img");
-    imgLink.href=linkFor(p);imgLink.target="_blank";imgLink.rel="noopener sponsored";
-    imgLink.style.background=p.color;
-    imgLink.setAttribute("aria-label",p.name+"をAmazonで見る");
-    var glyph=el("span","tile-glyph",p.glyph);glyph.setAttribute("aria-hidden","true");
-    imgLink.appendChild(glyph);
-    if(p.img){
-      var im=document.createElement("img");
-      im.src=p.img;im.alt=p.name+"の商品画像";im.loading="lazy";im.decoding="async";
-      im.width=500;im.height=500;
-      im.addEventListener("error",function(){im.remove();});
-      imgLink.appendChild(im);
-    }
-    card.appendChild(imgLink);
-    var head=el("div");
-    head.appendChild(el("h3",null,p.name));
-    head.appendChild(el("p","maker",p.maker));
-    card.appendChild(head);
-    var tags=el("div","tags");
-    tags.appendChild(el("span","tag",p.cat));
-    p.aud.forEach(function(a){tags.appendChild(el("span","tag aud",a+"向け"));});
-    card.appendChild(tags);
-    card.appendChild(el("p","desc",p.desc));
-    var ul=el("ul","points");
-    p.points.forEach(function(pt){ul.appendChild(el("li",null,pt));});
-    card.appendChild(ul);
-    card.appendChild(el("p","caution","注意点："+p.caution));
-    var foot=el("div","product-foot");
-    var price=el("span","price",p.price||"価格はAmazonで確認");
-    if(p.price)price.appendChild(el("small",null,"定価の目安（税込）"));
-    foot.appendChild(price);
-    var a=el("a","amazon-btn","Amazonで見る");
-    a.href=linkFor(p);a.target="_blank";a.rel="noopener sponsored";
-    foot.appendChild(a);
-    card.appendChild(foot);
-    grid.appendChild(card);
-    if(window.museShopping&&window.museShopping.bindProduct){
-      var rec={type:"browser",citation_id:"prod-"+p.id,url:linkFor(p),name:p.name,image_url:p.img||null,retailer_name:"Amazon.co.jp"};
-      if(p.price){rec.price="¥"+p.priceNum.toLocaleString("ja-JP");rec.currency="JPY";}
-      window.museShopping.bindProduct(a,rec);
-      window.museShopping.bindProduct(imgLink,rec);
-    }
+  compareEmpty.style.display=list.length?"none":"block";
+  [more,compareMore].forEach(function(b){
+    b.hidden=visible.length>=list.length;
+    b.textContent="さらに表示（残り"+Math.max(0,list.length-visible.length)+"件）";
   });
 }
-renderFilters("cat-filters",CATS,"cat");
-renderFilters("aud-filters",AUDS,"aud");
-render();
-
-var tbody=document.getElementById("compare-body");
-PRODUCTS.forEach(function(p){
-  var tr=document.createElement("tr");
-  [["教材",p.name],["目的",p.cat],["向いている人",p.aud.join("・")],["価格の目安",p.price||"Amazonで確認"]].forEach(function(pair){
-    var td=el("td",null,pair[1]);td.setAttribute("data-label",pair[0]);tr.appendChild(td);
-  });
-  tbody.appendChild(tr);
+function resetFilters(){state.cat="すべて";state.aud="すべて";state.query="";state.limit=LIMIT;queryEl.value="";syncChips();render();}
+function renderFilters(containerId,items,key){
+  var box=document.getElementById(containerId);
+  items.forEach(function(item){
+    var b=el("button","chip",item);b.type="button";
+    b.setAttribute("aria-pressed",String(state[key]===item));
+    b.addEventListener("click",function(){state[key]=item;state.limit=LIMIT;syncChips();render();});
+    box.appendChild(b);
+  });box.hidden=false;
+}
+renderFilters("cat-filters",CATS,"cat");renderFilters("aud-filters",AUDS,"aud");
+document.getElementById("catalog-controls").hidden=false;
+queryEl.addEventListener("input",function(){state.query=queryEl.value;state.limit=LIMIT;render();});
+document.getElementById("catalog-reset").addEventListener("click",resetFilters);
+[more,compareMore].forEach(function(button){button.addEventListener("click",function(){state.limit+=LIMIT;render();});});
+function reveal(id){
+  var card=document.getElementById(id);
+  if(!card||!card.classList.contains("product")||!card.hidden)return;
+  resetFilters();state.limit=cards.length;render();
+}
+Array.prototype.forEach.call(document.querySelectorAll(".compare-detail"),function(a){
+  a.addEventListener("click",function(){reveal(a.hash.slice(1));});
+});
+window.addEventListener("hashchange",function(){reveal(location.hash.slice(1));});
+render();reveal(location.hash.slice(1));
+cards.forEach(function(card){
+  var img=card.querySelector(".product-img img");
+  if(img){img.addEventListener("error",function(){img.remove();});if(img.complete&&img.naturalWidth===0)img.remove();}
+  if(window.museShopping&&window.museShopping.bindProduct){
+    var data=card.dataset, button=card.querySelector(".amazon-btn"), imageLink=card.querySelector(".product-img");
+    var rec={type:"browser",citation_id:"prod-"+card.id,url:button.href,name:data.name,image_url:img?img.src:null,retailer_name:"Amazon.co.jp"};
+    window.museShopping.bindProduct(button,rec);window.museShopping.bindProduct(imageLink,rec);
+  }
 });
 
 Array.prototype.forEach.call(document.querySelectorAll("a[data-product]"),function(a,i){
